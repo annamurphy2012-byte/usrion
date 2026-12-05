@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USRION</title>
+<style>
+:root{--bg:#050505;--panel:#101010;--panel2:#171717;--line:#343434;--text:#f5f5f5;--muted:#a6a6a6;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.shell{max-width:1440px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:10px 0 22px}
+.brand{font-size:clamp(25px,4vw,38px);font-weight:900;letter-spacing:.18em}
+.brand span{display:inline-block;border:2px solid var(--white);padding:7px 10px}
+.subbrand{color:var(--muted);font-size:11px;letter-spacing:.2em;margin-top:9px}
+.status{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--muted);font-size:12px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:18px 0}
+.navbtn,.btn{background:#0b0b0b;color:var(--text);border:1px solid #555;border-radius:9px;padding:11px 15px;transition:.15s}
+.navbtn:hover,.btn:hover{background:#fff;color:#000;border-color:#fff}
+.navbtn.active{background:#fff;color:#000}
+.hero{padding:28px 0 25px}
+.eyebrow{color:var(--muted);font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,54px);line-height:1.03;margin:12px 0}
+.hero p{color:#bbb;max-width:670px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.panel{grid-column:span 6;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.panel.full{grid-column:span 12}
+.panel.third{grid-column:span 4}
+.panel h2{font-size:18px;margin:0 0 8px}
+.panel p,.small{color:var(--muted);font-size:13px;line-height:1.55}
+.button-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin-top:16px}
+.gamebtn{min-height:78px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.gamebtn strong{font-size:14px}.gamebtn span{font-size:11px;color:#aaa}.gamebtn:hover span{color:#333}
+.formrow{display:flex;gap:8px;margin-top:14px}
+input,textarea{background:#050505;color:#fff;border:1px solid #444;border-radius:8px;padding:12px;min-width:0;width:100%;outline:none}
+input:focus,textarea:focus{border-color:#fff}
+.formrow input{flex:1}
+.framewrap{margin-top:12px;border:1px solid #444;border-radius:10px;overflow:hidden;background:#fff}
+iframe{display:block;width:100%;height:430px;border:0;background:white}
+.frameplaceholder{padding:24px;color:#222;background:#f4f4f4;line-height:1.6}
+.privacybar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid #555;border-radius:10px;padding:12px;margin:14px 0;background:#101010}
+.privacybar strong{font-size:12px;letter-spacing:.08em}
+.gate-note{font-size:11px;color:#aaa;margin-top:5px}
+.note-controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+#transcript{min-height:180px;resize:vertical;line-height:1.6}
+#savedNotes{white-space:pre-wrap;line-height:1.55;color:#ddd}
+.pill{display:inline-block;border:1px solid #444;color:#ccc;padding:4px 8px;border-radius:99px;font-size:11px}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 0;color:#777;font-size:11px;line-height:1.6}
+.hidden{display:none!important}
+@media(max-width:800px){.panel,.panel.third{grid-column:span 12}.shell{padding:14px}.status{display:none}.formrow{flex-direction:column}iframe{height:340px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div><div class="brand"><span>USRION</span></div><div class="subbrand">YOUR BLACK & WHITE WEB HUB</div></div>
+  <div class="status" id="clockStatus">SYSTEM ONLINE</div>
+</header>
+<nav>
+  <button class="navbtn active" data-target="home">HOME</button>
+  <button class="navbtn" data-target="games">GAMES</button>
+  <button class="navbtn" data-target="notes">CLASS NOTES</button>
+  <button class="navbtn" data-target="usriongpt">USRIONGPT</button>
+  <button class="navbtn joinDesktop">JOIN DESKTOP</button>
+</nav>
+<section class="hero" id="home">
+  <div class="eyebrow">One hub. Your tools.</div>
+  
+  <p>A minimal black-and-white home screen for web games, class notes, and the USRION desktop. Choose a section below to get started.</p>
+  <div class="button-grid">
+    <button class="btn gamebtn" onclick="showSection('games')"><strong>01 / OPEN GAMES</strong><span>Browse game websites</span></button>
+    <button class="btn gamebtn" onclick="showSection('notes')"><strong>02 / CLASS NOTES</strong><span>Live speech-to-text notes</span></button>
+    <button class="btn gamebtn joinDesktop"><strong>03 / JOIN DESKTOP</strong><span>Open the USRION desktop</span></button>
+  </div>
+</section>
+
+<main class="grid">
+<section class="panel full" id="games">
+  <div class="eyebrow">01 / PLAY</div><h2>Game links</h2>
+  <p>Tap a button to open the selected game site in a new browser tab. School networks may block some sites; follow your school's rules.</p>
+  <div class="button-grid">
+    <button class="btn gamebtn" onclick="openLink('https://pizzaedition.com/')"><strong>Pizza Edition</strong><span>WEB GAMES</span></button>
+    <button class="btn gamebtn" onclick="gatedOpen('https://solvecalc.pro/','SolveCalc')"><strong>SolveCalc</strong><span>ENTER ACCESS CODE</span></button>
+    <button class="btn gamebtn" onclick="openLink('https://www.crazygames.com/')"><strong>CrazyGames</strong><span>ARCADE · ACTION</span></button>
+    <button class="btn gamebtn" onclick="openLink('https://itch.io/games/html5')"><strong>itch.io HTML5</strong><span>INDIE GAMES</span></button>
+    <button class="btn gamebtn" onclick="gatedOpen('https://hottubs.cc/','hottubs.cc')"><strong>hottubs.cc</strong><span>ENTER ACCESS CODE</span></button>
+  </div>
+  <p><b>Go check out other games/emulators!</b></p>
+</section>
+
+
+
+<section class="panel full" id="usriongpt">
+  <div class="eyebrow">04 / MINI AI</div><h2>usrionGPT</h2>
+  <p>Your AI assistant inside USRION. Ask questions, get study help, or summarize class notes. Live answers require the Netlify Function and a Gemini API key configured privately in Netlify.</p>
+  <div id="aiChat" style="background:#070707;border:1px solid #444;border-radius:10px;padding:14px;min-height:180px;max-height:330px;overflow:auto;display:flex;flex-direction:column;gap:12px" aria-live="polite">
+    <div style="border:1px solid #555;border-radius:9px;padding:12px;max-width:92%;align-self:flex-start">
+      <b>usrionGPT</b><div class="small">Hey! I’m usrionGPT. Ask me something, or paste text and ask for a summary. This demo works without an account or API key.</div>
+    </div>
+  </div>
+  <form id="aiForm" class="formrow">
+    <input id="aiInput" placeholder="Ask usrionGPT something…" aria-label="Message usrionGPT" autocomplete="off">
+    <button class="btn" type="submit">SEND</button>
+  </form>
+  <div class="button-grid">
+    <button class="btn" type="button" id="aiHelp">Help me study</button>
+    <button class="btn" type="button" id="aiSummarize">Summarize my class notes</button>
+    <button class="btn" type="button" id="aiClear">Clear chat</button>
+  </div>
+  <p class="small" id="aiStatus">AI connection: ready to connect. Configure GEMINI_API_KEY for the Netlify Function. Never put the key in this HTML file.</p>
+</section>
+
+<section class="panel full" id="notes">
+  <div class="eyebrow">03 / LISTEN & CAPTURE</div><h2>Class notes assistant</h2>
+  <p>Use live speech-to-text to capture a lecture or discussion, then edit the transcript and save it as notes. Your browser will ask for microphone permission. <b>Get permission from your teacher and everyone being recorded first</b>, and follow school rules and local recording laws.</p>
+  <div class="note-controls">
+    <button class="btn" id="startListening">● START LISTENING</button>
+    <button class="btn" id="stopListening" disabled>■ STOP</button>
+    <button class="btn" id="clearTranscript">CLEAR TRANSCRIPT</button>
+    <button class="btn" id="saveNotes">SAVE NOTES (.TXT)</button>
+  </div>
+  <div class="small"><span class="pill" id="listenStatus">MICROPHONE OFF</span> <span id="speechSupport"></span></div>
+  <textarea id="transcript" placeholder="Your live transcript appears here. You can also type or edit notes manually." aria-label="Class transcript"></textarea>
+  <div class="note-controls">
+    <button class="btn" id="putIntoUsrion">PUT INTO USRIONGPT</button>
+    <button class="btn" id="addTimestamp">ADD TIMESTAMP</button>
+    <button class="btn" id="makeOutline">MAKE QUICK OUTLINE</button>
+    <button class="btn" id="downloadTranscript">DOWNLOAD TRANSCRIPT (.TXT)</button>
+  </div>
+  <h2 style="margin-top:22px">Quick outline</h2>
+  <div id="savedNotes" class="small">Select “Make quick outline” to turn the transcript into a simple bullet outline on this device.</div>
+</section>
+</main>
+<div class="privacybar"><strong>PRIVACY MODE · NO SCREEN-CAPTURE CODE</strong><span class="small">USRION does not request screen-sharing or screen-recording permission and includes no analytics or ad-tracking scripts.</span></div>
+<footer>
+  USRION · BLACK & WHITE EDITION<br>
+  Privacy limits: this webpage cannot guarantee that no third party can see your screen. Your browser, device-management software, network administrator, and websites you visit may still observe activity. Embedded third-party pages can receive your requests, and browser speech recognition may send audio to the browser provider. For stronger privacy, avoid third-party sites and speech recognition, and use a trusted device/network.
+</footer>
+</div>
+<script>
+function showSection(id){document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.target===id));const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showSection(b.dataset.target)));
+document.querySelectorAll('.joinDesktop').forEach(b=>b.addEventListener('click',()=>{const code=window.prompt('Enter the access code to join the desktop:');if(code==='0000'){location.href='desktop.html'}else if(code!==null){alert('Incorrect code. Enter four zeros: 0000.')}}));
+function openLink(url){window.open(url,'_blank','noopener,noreferrer');}
+function gatedOpen(url,label){const code=window.prompt('Enter the 4-zero access code for '+label+':');if(code==='0000'){openLink(url)}else if(code!==null){alert('Incorrect code. Enter four zeros: 0000.')}}
+const transcript=document.getElementById('transcript');
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recognition=null, listening=false, finalTranscript='';
+if(SpeechRecognition){
+ recognition=new SpeechRecognition(); recognition.continuous=true; recognition.interimResults=true; recognition.lang=navigator.language||'en-US';
+ recognition.onresult=(event)=>{
+   let interim='';
+   for(let i=event.resultIndex;i<event.results.length;i++){
+     const text=event.results[i][0].transcript;
+     if(event.results[i].isFinal) finalTranscript+=text.trim()+' ';
+     else interim+=text;
+   }
+   transcript.value=finalTranscript+(interim?'\n'+interim:'');
+   transcript.scrollTop=transcript.scrollHeight;
+ };
+ recognition.onerror=(event)=>{document.getElementById('listenStatus').textContent='ERROR: '+event.error.toUpperCase();};
+ recognition.onend=()=>{if(listening){try{recognition.start()}catch(e){}}else{document.getElementById('listenStatus').textContent='MICROPHONE OFF';}};
+ document.getElementById('speechSupport').textContent='Speech recognition is available in this browser.';
+}else{
+ document.getElementById('speechSupport').textContent='Live speech recognition is not supported in this browser. Try an updated Chrome browser, or type notes manually.';
+ document.getElementById('startListening').disabled=true;
+}
+document.getElementById('startListening').addEventListener('click',()=>{
+ if(!recognition)return;
+ finalTranscript=transcript.value.trim()?(transcript.value.trim()+' '):'';
+ listening=true;
+ try{recognition.start();document.getElementById('listenStatus').textContent='LISTENING…';document.getElementById('startListening').disabled=true;document.getElementById('stopListening').disabled=false;}
+ catch(e){document.getElementById('listenStatus').textContent='ALLOW MICROPHONE / RETRY';listening=false;}
+});
+document.getElementById('stopListening').addEventListener('click',()=>{
+ listening=false;if(recognition)recognition.stop();
+ document.getElementById('listenStatus').textContent='STOPPED';document.getElementById('startListening').disabled=false;document.getElementById('stopListening').disabled=true;
+ finalTranscript=transcript.value.trim()+' ';
+});
+document.getElementById('clearTranscript').addEventListener('click',()=>{listening=false;if(recognition)recognition.stop();transcript.value='';finalTranscript='';document.getElementById('listenStatus').textContent='MICROPHONE OFF';document.getElementById('startListening').disabled=!recognition;document.getElementById('stopListening').disabled=true;});
+document.getElementById('addTimestamp').addEventListener('click',()=>{const stamp=new Date().toLocaleTimeString();transcript.value+=(transcript.value?'\n':'')+'['+stamp+'] ';transcript.focus();});
+function downloadText(filename,text){const blob=new Blob([text],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+document.getElementById('saveNotes').addEventListener('click',()=>downloadText('usrion-class-notes.txt',transcript.value));
+document.getElementById('downloadTranscript').addEventListener('click',()=>downloadText('usrion-transcript.txt',transcript.value));
+document.getElementById('makeOutline').addEventListener('click',()=>{
+ const lines=transcript.value.split(/[.!?\n]+/).map(s=>s.trim()).filter(Boolean);
+ if(!lines.length){document.getElementById('savedNotes').textContent='Add or transcribe some notes first.';return;}
+ const outline=lines.map(line=>'• '+line).join('\n');
+ document.getElementById('savedNotes').textContent=outline;
+});
+document.getElementById('clockStatus').textContent='SYSTEM ONLINE · '+new Date().toLocaleDateString();
+
+const aiChat = document.getElementById('aiChat');
+const aiInput = document.getElementById('aiInput');
+function addAiMessage(who, message) {
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'border:1px solid #555;border-radius:9px;padding:12px;max-width:92%;white-space:pre-wrap;line-height:1.5;' + (who === 'You' ? 'align-self:flex-end;background:#f5f5f5;color:#050505;border-color:#fff;' : 'align-self:flex-start;background:#101010;color:#f5f5f5;');
+  const label = document.createElement('b');
+  label.textContent = who;
+  const body = document.createElement('div');
+  body.textContent = message;
+  body.style.marginTop = '5px';
+  wrap.append(label, body);
+  aiChat.appendChild(wrap);
+  aiChat.scrollTop = aiChat.scrollHeight;
+}
+function localAiReply(message) {
+  const q = message.toLowerCase();
+  if (q.includes('summar') || q.includes('class notes') || q.includes('outline')) {
+    const text = (document.getElementById('transcript')?.value || '').trim();
+    if (!text) return 'I don’t see any class notes yet. Open CLASS NOTES, add or transcribe your notes, then ask me to summarize them.';
+    const sentences = text.split(/[.!?\n]+/).map(s => s.trim()).filter(Boolean);
+    return 'Quick summary from your notes:\n' + sentences.slice(0, 6).map(s => '• ' + s).join('\n') + (sentences.length > 6 ? '\n• …and more in your transcript.' : '');
+  }
+  if (q.includes('study') || q.includes('quiz') || q.includes('flashcard')) {
+    return 'Study mode: choose one topic from class and write down 3–5 key facts. Then test yourself without looking. If you paste your notes here, I can make a simple practice quiz from the text.';
+  }
+  if (q.includes('hello') || q.includes('hi') || q.includes('hey')) {
+    return 'Hey! I’m usrionGPT, the mini assistant in USRION. What would you like help with?';
+  }
+  if (q.includes('who are you') || q.includes('what are you')) {
+    return 'I’m usrionGPT, a small built-in assistant demo inside USRION. I can offer basic study prompts and help organize text, but I’m not connected to a live AI model in this version.';
+  }
+  if (q.includes('help')) {
+    return 'I can help you get started: ask for study tips, paste class notes and ask for a summary, or use the CLASS NOTES section to capture speech-to-text where supported. This demo’s replies are local templates, not live AI-generated answers.';
+  }
+  return 'I got your message: "' + message + '"\n\nThis version of usrionGPT is a local demo, so it cannot reason about every question like a full AI assistant yet. You can ask for study tips or a summary of text in CLASS NOTES. To make it a real AI, connect it to an AI model through a secure backend rather than placing an API key in the page.';
+}
+async function askRealAI(msg) {
+  addAiMessage('usrionGPT', 'Thinking…');
+  const pending = aiChat.lastElementChild;
+  try {
+     const response = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: msg, notes: document.getElementById('transcript')?.value || '' })
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'AI backend is not configured yet.');
+    pending.lastElementChild.textContent = data.reply || 'No reply returned.';
+    document.getElementById('aiStatus').textContent = 'AI connection: live backend responded.';
+  } catch (err) {
+    pending.lastElementChild.textContent = 'Could not reach the live AI backend. ' + err.message + ' Make sure the Netlify Function is deployed and GEMINI_API_KEY is set for Functions/Runtime, then redeploy.\n\nDemo response: ' + localAiReply(msg);
+    document.getElementById('aiStatus').textContent = 'AI connection: backend unavailable or not configured.';
+  }
+}
+document.getElementById('aiForm')?.addEventListener('submit', e => {
+  e.preventDefault();
+  const msg = aiInput.value.trim();
+  if (!msg) return;
+  addAiMessage('You', msg);
+  aiInput.value = '';
+  askRealAI(msg);
+});
+document.getElementById('aiHelp')?.addEventListener('click', () => {
+  addAiMessage('You', 'Help me study');
+  askRealAI('Help me study');
+});
+document.getElementById('aiSummarize')?.addEventListener('click', () => {
+  addAiMessage('You', 'Summarize my class notes');
+  askRealAI('Summarize my class notes');
+});
+document.getElementById('aiClear')?.addEventListener('click', () => {
+  aiChat.innerHTML = '';
+  addAiMessage('usrionGPT', 'Chat cleared. What would you like help with?');
+});
+document.getElementById('putIntoUsrion')?.addEventListener('click', () => {
+  const notes = transcript.value.trim();
+  if (!notes) { alert('Capture or type some class notes first.'); return; }
+  showSection('usriongpt');
+  aiInput.value = 'Please organize and summarize these class notes, identify key ideas, and make a short study guide:\n\n' + notes;
+  aiInput.focus();
+  aiInput.scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+</script>
+</body>
+</html>
+
