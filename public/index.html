@@ -267,7 +267,11 @@ async function askRealAI(msg) {
   addAiMessage('usrionGPT', 'Thinking…');
   const pending = aiChat.lastElementChild;
   try {
-   const response = await fetch('/api/chat', {
+     const response = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: msg, notes: document.getElementById('transcript')?.value || '' })
+    });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'AI backend is not configured yet.');
     pending.lastElementChild.textContent = data.reply || 'No reply returned.';
